@@ -2327,14 +2327,18 @@ function bootKey(){
   if(!res.ok||!res.d.access_token){startAuth();return}
   Auth.token=res.d.access_token;Auth.refresh=res.d.refresh_token;
   Auth.profile={username:(grade===2?"Grade 2":"Grade 1"),grade:grade,role:"student",points:0};
-  var paths=[],seen={};
+  var paths=["1/0001.jpg","2/0001.jpg"],seen={};
+  seen["1/0001.jpg"]=1;seen["2/0001.jpg"]=1;
   ["1","2"].forEach(function(g){
    var map=OUR_PICS[g]||{};
    Object.keys(map).forEach(function(k){var p=map[k];if(!seen[p]){seen[p]=1;paths.push(p)}});
   });
   signPaths(paths,function(){
    document.body.classList.remove("locked");
-   try{enterPlatform();window.__boot="entered"}
+   try{enterPlatform();window.__boot="entered";
+    var c=document.querySelector("img.coverimg");
+    if(c&&OUR_URLS[(grade===2?"2":"1")+"/0001.jpg"]){c.src=OUR_URLS[(grade===2?"2":"1")+"/0001.jpg"];c.removeAttribute("data-asset-retried")}
+   }
    catch(e){window.__bootErr=String(e&&e.message||e);startAuth()}
   });
  }).catch(function(e){window.__bootErr="auth:"+String(e&&e.message||e);startAuth()});
