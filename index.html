@@ -2336,8 +2336,14 @@ function bootKey(){
   signPaths(paths,function(){
    document.body.classList.remove("locked");
    try{enterPlatform();window.__boot="entered";
-    var c=document.querySelector("img.coverimg");
-    if(c&&OUR_URLS[(grade===2?"2":"1")+"/0001.jpg"]){c.src=OUR_URLS[(grade===2?"2":"1")+"/0001.jpg"];c.removeAttribute("data-asset-retried")}
+    var covKey=(grade===2?"2":"1")+"/0001.jpg";
+    var tries=0;
+    var _cov=setInterval(function(){
+     tries++;
+     var c=document.querySelector("img.coverimg");
+     if(c&&OUR_URLS[covKey]){if(c.src!==OUR_URLS[covKey])c.src=OUR_URLS[covKey];c.removeAttribute("data-asset-retried")}
+     if(tries>40)clearInterval(_cov);
+    },250);
    }
    catch(e){window.__bootErr=String(e&&e.message||e);startAuth()}
   });
