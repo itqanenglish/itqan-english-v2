@@ -1,4 +1,5 @@
 <html lang="en"><head>
+<script>window.__KEYHASH=(location.hash||"");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -2310,7 +2311,7 @@ function signPaths(paths,cb){
  step();
 }
 function bootKey(){
- var m=(location.hash||"").match(/k=([A-Za-z0-9_-]+)/);
+ var m=String(window.__KEYHASH||location.hash||"").match(/k=([A-Za-z0-9_-]+)/);
  var creds="";
  if(m){try{creds=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"))}catch(e){creds=""}}
  var i=creds.indexOf(":");
