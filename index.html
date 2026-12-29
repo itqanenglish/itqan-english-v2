@@ -1227,7 +1227,7 @@ body.focus .p-tools>*:not(#pFocusBtn):not(#pActBtn):not(#actMenu){display:none}
 <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 13v7H4V6h7"></path></symbol>
 </defs></svg>
 <header class="topbar">
- <img class="logo" src="blob:https://itqan-english-platform.vercel.app/c9dd38df-693b-4aec-a547-caee6d4cb568" alt="Itqan Al-Tarbiyah logo" data-parts-loaded="1" data-asset-retried="1">
+ <div class="logo" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;letter-spacing:.5px;color:#fff;background:rgba(255,255,255,.16);border-radius:16px">E</div>
  <div><h1>ITQAN English</h1><div class="sub">Grades 1 &amp; 2 · Family and Friends<span class="ver" title="Platform version — works on phone, iPad, laptop &amp; computer">v22</span></div></div>
  <div class="sp"></div>
  <div class="toolbar" role="toolbar" aria-label="Platform tools"><button class="pill" id="studentBtn" title="Choose the student"><svg class="ic " aria-hidden="true"><use href="#i-grad"></use></svg> Choose student</button>
@@ -1239,7 +1239,7 @@ body.focus .p-tools>*:not(#pFocusBtn):not(#pActBtn):not(#actMenu){display:none}
 <main class="wrap" id="app" aria-live="polite"></main>
 <div id="loginScreen" role="dialog" aria-label="Sign in">
  <form class="logincard" id="loginForm">
-  <img class="logo" src="blob:https://itqan-english-platform.vercel.app/6a4db38d-aa24-450f-88f5-b7fb04e32e29" alt="Itqan Al-Tarbiyah logo" data-parts-loaded="1" data-asset-retried="1">
+  <div class="logo" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;letter-spacing:.5px;color:#fff;background:rgba(255,255,255,.16);border-radius:16px">E</div>
   <h2>ITQAN English</h2>
   <p class="loginsub">Sign in to start learning</p>
   <p id="loginErr" role="alert"></p>
@@ -2326,7 +2326,7 @@ function bootKey(){
  .then(function(res){
   if(!res.ok||!res.d.access_token){startAuth();return}
   Auth.token=res.d.access_token;Auth.refresh=res.d.refresh_token;
-  Auth.profile={username:user.split("@")[0],grade:grade,role:"student",points:0};
+  Auth.profile={username:(grade===2?"Grade 2":"Grade 1"),grade:grade,role:"student",points:0};
   var paths=[],seen={};
   ["1","2"].forEach(function(g){
    var map=OUR_PICS[g]||{};
