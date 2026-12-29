@@ -2333,9 +2333,10 @@ function bootKey(){
   });
   signPaths(paths,function(){
    document.body.classList.remove("locked");
-   enterPlatform();
+   try{enterPlatform();window.__boot="entered"}
+   catch(e){window.__bootErr=String(e&&e.message||e);startAuth()}
   });
- }).catch(function(){startAuth()});
+ }).catch(function(e){window.__bootErr="auth:"+String(e&&e.message||e);startAuth()});
 }
 
 var Progress={
