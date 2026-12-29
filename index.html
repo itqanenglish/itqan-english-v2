@@ -2343,6 +2343,13 @@ function bootKey(){
   });
  }).catch(function(e){window.__bootErr="auth:"+String(e&&e.message||e);startAuth()});
 }
+/* bigger, whole pictures in the word tiles */
+(function(){
+ var st=document.createElement("style");st.id="ourPicCss";
+ st.textContent=".tile .picart,.wall .tile .picart{width:100%!important;height:100%!important;display:flex;align-items:center;justify-content:center}"+
+  ".tile .picart svg,.wall .tile .picart svg{width:100%!important;height:100%!important;max-width:100%;max-height:100%}";
+ document.head.appendChild(st);
+})();
 /* ----- our book pages ----- */
 function ourBookButton(){
  if(document.getElementById("ourBookBtn"))return;
