@@ -2346,8 +2346,10 @@ function bootKey(){
 /* bigger, whole pictures in the word tiles */
 (function(){
  var st=document.createElement("style");st.id="ourPicCss";
- st.textContent=".tile .picart,.wall .tile .picart{width:100%!important;height:100%!important;display:flex;align-items:center;justify-content:center}"+
-  ".tile .picart svg,.wall .tile .picart svg{width:100%!important;height:100%!important;max-width:100%;max-height:100%}";
+ st.textContent=".tile .picart,.wall .tile .picart{display:block!important;width:100%!important;height:auto!important}"+
+  ".tile .picart svg,.wall .tile .picart svg{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important}"+
+  ".tile .e{display:block!important;width:100%!important;font-size:0!important}"+
+  ".bigemoji .picart svg{width:min(560px,90vw)!important}";
  document.head.appendChild(st);
 })();
 /* ----- our book pages ----- */
