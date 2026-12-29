@@ -2327,8 +2327,8 @@ function bootKey(){
   if(!res.ok||!res.d.access_token){startAuth();return}
   Auth.token=res.d.access_token;Auth.refresh=res.d.refresh_token;
   Auth.profile={username:(grade===2?"Grade 2":"Grade 1"),grade:grade,role:"student",points:0};
-  var paths=["1/0001.jpg","2/0001.jpg"],seen={};
-  seen["1/0001.jpg"]=1;seen["2/0001.jpg"]=1;
+  var paths=["g1/0001.jpg","g2/0001.jpg"],seen={};
+  seen["g1/0001.jpg"]=1;seen["g2/0001.jpg"]=1;
   ["1","2"].forEach(function(g){
    var map=OUR_PICS[g]||{};
    Object.keys(map).forEach(function(k){var p=map[k];if(!seen[p]){seen[p]=1;paths.push(p)}});
@@ -2336,7 +2336,7 @@ function bootKey(){
   signPaths(paths,function(){
    document.body.classList.remove("locked");
    try{enterPlatform();window.__boot="entered";
-    var covKey=(grade===2?"2":"1")+"/0001.jpg";
+    var covKey=(grade===2?"g2":"g1")+"/0001.jpg";
     var tries=0;
     var _cov=setInterval(function(){
      tries++;
